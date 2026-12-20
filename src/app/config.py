@@ -3,7 +3,7 @@ import httpx
 from dotenv import load_dotenv
 
 load_dotenv()
-271246161392    
+      
 GOOGLE_API_KEY = os.getenv("GOOGLE_API_KEY", "")
 JINA_API_KEY = os.getenv("JINA_API_KEY", "")
 QDRANT_URL = os.getenv("QDRANT_URL", "http://localhost:6333")

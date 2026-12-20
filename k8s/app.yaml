@@ -1,0 +1,48 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: luxestore-api
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: luxestore-api
+  template:
+    metadata:
+      labels:
+        app: luxestore-api
+    spec:
+      containers:
+        - name: api
+          image: asia-south1-docker.pkg.dev/learnwithpydantic/luxestore-repo/api:v1
+          ports:
+            - containerPort: 8000
+          env:
+            - name: QDRANT_URL
+              value: "http://qdrant-service:6333"
+            - name: GOOGLE_API_KEY
+              valueFrom:
+                secretKeyRef:
+                  name: luxestore-secrets
+                  key: GOOGLE_API_KEY
+            - name: JINA_API_KEY
+              valueFrom:
+                secretKeyRef:
+                  name: luxestore-secrets
+                  key: JINA_API_KEY
+          resources:
+            requests:
+              cpu: "250m"
+              memory: "512Mi"
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: luxestore-api-service
+spec:
+  type: LoadBalancer
+  selector:
+    app: luxestore-api
+  ports:
+    - port: 80
+      targetPort: 8000
